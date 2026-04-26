@@ -4,6 +4,14 @@
   "description": "A small headless React library for guided product tours.",
   "author": "echoeyecodes",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/echoeyecodes/simple-tour.git"
+  },
+  "bugs": {
+    "url": "https://github.com/echoeyecodes/simple-tour/issues"
+  },
+  "homepage": "https://github.com/echoeyecodes/simple-tour#readme",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
