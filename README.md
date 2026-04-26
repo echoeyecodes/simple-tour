@@ -53,7 +53,7 @@ export function App() {
       <Page />
 
       <TourPortal>
-        <TourHighlight padding={8} className="..." />
+        <TourHighlight className="[--tour-pad:8px] ..." />
         <TourContent className="...">
           <ActiveStepContent />
           <div>
@@ -91,7 +91,7 @@ function ActiveStepContent() {
 | --- | --- |
 | `TourProvider` | State + context. Wrap your app (or part of it). |
 | `TourPortal` | Renders children to `document.body`. Only when active. Handles scroll-into-view. |
-| `TourHighlight` | A positioned element matching the target rect. Has a `padding` prop to inset. |
+| `TourHighlight` | A positioned element matching the target rect. Set `--tour-pad` to expand it outward (e.g. `className="[--tour-pad:8px]"`). |
 | `TourContent` | A positioned tooltip near the target. Auto-flips placement on overflow. |
 | `TourTrigger` | A button that calls `start()`. |
 | `TourNext` / `TourPrevious` / `TourSkip` | Buttons wired to the corresponding control. |

@@ -95,13 +95,10 @@ export function TourPortal({
 
 type AsChildProps = { asChild?: boolean };
 
-export type TourHighlightProps = HTMLAttributes<HTMLDivElement> &
-  AsChildProps & {
-    padding?: number;
-  };
+export type TourHighlightProps = HTMLAttributes<HTMLDivElement> & AsChildProps;
 
 export const TourHighlight = forwardRef<HTMLDivElement, TourHighlightProps>(
-  ({ asChild, padding = 0, style, ...props }, ref) => {
+  ({ asChild, style, ...props }, ref) => {
     const { rect } = useTourActive();
     const Comp = asChild ? Slot : 'div';
     return (
@@ -111,10 +108,10 @@ export const TourHighlight = forwardRef<HTMLDivElement, TourHighlightProps>(
         {...props}
         style={{
           position: 'fixed',
-          top: rect.top - padding,
-          left: rect.left - padding,
-          width: rect.width + padding * 2,
-          height: rect.height + padding * 2,
+          top: `calc(${rect.top}px - var(--tour-pad, 0px))`,
+          left: `calc(${rect.left}px - var(--tour-pad, 0px))`,
+          width: `calc(${rect.width}px + var(--tour-pad, 0px) * 2)`,
+          height: `calc(${rect.height}px + var(--tour-pad, 0px) * 2)`,
           pointerEvents: 'none',
           ...style,
         }}
